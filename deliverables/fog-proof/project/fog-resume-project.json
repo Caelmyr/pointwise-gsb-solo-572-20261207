@@ -1,0 +1,288 @@
+{
+  "format": "Tile Weft fog project/1",
+  "app": "Tile Weft fog studio",
+  "kind": "fog-resume-order",
+  "note": "改源后的未完工单：红源 (1,1) 像素已由 (255,0,0) 真实改为 (190,24,48)；上一成品是未改校样稿自主采用的 G2（其 bake.draftHash 绑定旧原稿）。请在 fog.html 或 390px 的 resume.html 打开本工程，重新求解烘制。",
+  "draft": {
+    "width": 2,
+    "height": 2,
+    "segments": [
+      {
+        "id": "proof-seg-1",
+        "near": 0,
+        "far": 1,
+        "multiplier": 1,
+        "sourceId": "proof-red"
+      },
+      {
+        "id": "proof-seg-2",
+        "near": 1,
+        "far": 2,
+        "multiplier": 1,
+        "sourceId": "proof-yellow"
+      },
+      {
+        "id": "proof-seg-3",
+        "near": 2,
+        "far": 3,
+        "multiplier": 1,
+        "sourceId": "proof-blue"
+      }
+    ]
+  },
+  "sources": {
+    "proof-red": {
+      "id": "proof-red",
+      "name": "red-2x2-edited.png",
+      "file": "sources/red-2x2-edited.png",
+      "hash": "388412d4",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          190,
+          24,
+          48,
+          255
+        ]
+      }
+    },
+    "proof-yellow": {
+      "id": "proof-yellow",
+      "name": "yellow-2x2.png",
+      "file": "sources/yellow-2x2.png",
+      "hash": "6229aac5",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255
+        ]
+      }
+    },
+    "proof-blue": {
+      "id": "proof-blue",
+      "name": "blue-2x2.png",
+      "file": "sources/blue-2x2.png",
+      "hash": "574aeb3d",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255
+        ]
+      }
+    }
+  },
+  "settings": {
+    "k": 2,
+    "dA": 1,
+    "dB": 2,
+    "limitA": 0.025,
+    "limitB": 0.02
+  },
+  "previousProduct": {
+    "format": "Tile Weft fog product/1",
+    "version": 1,
+    "width": 2,
+    "height": 2,
+    "depthMax": 3,
+    "groups": [
+      {
+        "near": 0,
+        "far": 1,
+        "rho": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rgb": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "near": 1,
+        "far": 3,
+        "rho": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rgb": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "bake": {
+      "draftHash": "2e50a081",
+      "strategy": "balanced-minimax-normalized/v1",
+      "role": "adopted",
+      "createdAt": "2026-12-07T07:47:02.905Z",
+      "settings": {
+        "k": 2,
+        "dA": 1,
+        "dB": 2,
+        "limitA": 0.025,
+        "limitB": 0.02
+      },
+      "grouping": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "groupingLabel": "保留第 1 段 + 合并第 2–3 段",
+      "groupCount": 2,
+      "errors": {
+        "a": 0,
+        "b": 0.015625
+      },
+      "score": 0.78125,
+      "adoptedId": "P1",
+      "solver": {
+        "strategy": "balanced-minimax-normalized/v1",
+        "k": 2,
+        "dA": 1,
+        "dB": 2,
+        "limitA": 0.025,
+        "limitB": 0.02,
+        "adoptedId": "P1",
+        "candidates": [
+          {
+            "id": "P0",
+            "label": "全合并为 1 段（3 原段）",
+            "grouping": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "groupCount": 1,
+            "errors": {
+              "a": 0.027777777777777787,
+              "b": 0.041666666666666664
+            },
+            "feasible": false,
+            "nondominated": false,
+            "score": 2.083333333333333
+          },
+          {
+            "id": "P1",
+            "label": "保留第 1 段 + 合并第 2–3 段",
+            "grouping": [
+              [
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "groupCount": 2,
+            "errors": {
+              "a": 0,
+              "b": 0.015625
+            },
+            "feasible": true,
+            "nondominated": true,
+            "score": 0.78125
+          },
+          {
+            "id": "P2",
+            "label": "合并第 1–2 段 + 保留第 3 段",
+            "grouping": [
+              [
+                0,
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "groupCount": 2,
+            "errors": {
+              "a": 0.020833333333333332,
+              "b": 0.005208333333333333
+            },
+            "feasible": true,
+            "nondominated": true,
+            "score": 0.8333333333333333
+          }
+        ]
+      }
+    },
+    "stamp": "ec84d915"
+  },
+  "savedAt": "2026-12-07T07:47:02.909Z",
+  "stamp": "c1e192d4"
+}

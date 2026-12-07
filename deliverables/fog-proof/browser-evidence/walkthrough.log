@@ -1,0 +1,44 @@
+PASS initial auto-solve adopts {"a": 0, "b": 0.015625}
+PASS initial adopted errors (0,1/64) 
+PASS initial draft hash matches baked proof 2e50a081 2e50a081
+PASS live full fog canvas is rounded (191,64,32,255) [191, 64, 32, 255]
+PASS adopted G2 curtain-B canvas (159,32,32,255) [159, 32, 32, 255]
+PASS proof PNG sources listed in pool 
+PASS after real PNG load still adopts G2 P1 保留第 1 段 + 合并第 2–3 段
+PASS K=1 -> no solution 
+PASS K=1 keeps previous adopted stamp 2a6bf98e vs 2a6bf98e
+PASS no-solution banner explains retention 
+PASS K=2 caps 0.01 -> no solution 
+PASS tight caps banner shows trial candidates 
+PASS density edit re-solves with changed evidence 
+PASS density input accepted 2 2
+PASS restore density returns G2 adoption 
+PASS endpoint edit solves without crash 
+PASS edited PNG registered with new source id imp-mxczqla3-nbvyz
+PASS edited source changes draft fingerprint 86544cde
+PASS stale flag warns old product binding 原稿已改动（当前 hash 86544cde）；上一成品绑定旧原稿 hash 2e50a081。旧缓存证据不会复用，请重新求解另烘。
+PASS project download saved 6245 bytes
+PASS saved project format 
+PASS saved project carries previous G2 product 
+PASS saved project draft uses edited pixel 
+PASS saved project source really has edited pixel (190,24,48) 
+PASS adopted product JSON export 
+PASS resume page is compact 390 shell 
+PASS resume re-solves edited project and adopts 保留第 1 段 + 合并第 2–3 段
+PASS resume 390 page is compact with no horizontal overflow {'sw': 390, 'iw': 390, 'ribbon': True}
+PASS 390 page continued edit solves 
+PASS 390 page saves continued project 
+PASS entity starts pending 
+PASS G1 + green d1.5 -> unusable pack ~ -0.0303301 pack=-0.030330085889910707 verdict=不可用：R−G=-0.030330 < 0
+PASS entity two-column layout restored {'gridW': 864.8125, 'stageW': 482.8125}
+PASS G2 + green d1.5 -> usable pack ~ 0.1464466 pack=0.14644660940672627 verdict=可用：R−G=0.146447 ≥ 0
+PASS entity export is a real PNG 89504e470d0a1a0a
+PASS entity file-picker path (G1 json + green png) unusable 
+PASS entity out-of-range depth rejected as 越界 
+PASS quilt homepage source options intact ['Weave', 'Rings', 'Window']
+PASS quilt result canvas present 
+PASS homepage links to fog pages ['fog.html', 'entity.html', 'resume.html']
+PASS no uncaught page errors 
+PASS no unexpected console errors 
+
+WALKTHROUGH: 42/42 checks passed

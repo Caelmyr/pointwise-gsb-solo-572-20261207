@@ -1,0 +1,160 @@
+{
+  "format": "Tile Weft fog product/1",
+  "version": 1,
+  "width": 2,
+  "height": 2,
+  "depthMax": 3,
+  "groups": [
+    {
+      "near": 0,
+      "far": 1,
+      "rho": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "rgb": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "near": 1,
+      "far": 3,
+      "rho": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "rgb": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "bake": {
+    "draftHash": "2e50a081",
+    "strategy": "balanced-minimax-normalized/v1",
+    "role": "adopted",
+    "createdAt": "2026-12-07T07:47:02.905Z",
+    "settings": {
+      "k": 2,
+      "dA": 1,
+      "dB": 2,
+      "limitA": 0.025,
+      "limitB": 0.02
+    },
+    "grouping": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "groupingLabel": "保留第 1 段 + 合并第 2–3 段",
+    "groupCount": 2,
+    "errors": {
+      "a": 0,
+      "b": 0.015625
+    },
+    "score": 0.78125,
+    "adoptedId": "P1",
+    "solver": {
+      "strategy": "balanced-minimax-normalized/v1",
+      "k": 2,
+      "dA": 1,
+      "dB": 2,
+      "limitA": 0.025,
+      "limitB": 0.02,
+      "adoptedId": "P1",
+      "candidates": [
+        {
+          "id": "P0",
+          "label": "全合并为 1 段（3 原段）",
+          "grouping": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "groupCount": 1,
+          "errors": {
+            "a": 0.027777777777777787,
+            "b": 0.041666666666666664
+          },
+          "feasible": false,
+          "nondominated": false,
+          "score": 2.083333333333333
+        },
+        {
+          "id": "P1",
+          "label": "保留第 1 段 + 合并第 2–3 段",
+          "grouping": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "groupCount": 2,
+          "errors": {
+            "a": 0,
+            "b": 0.015625
+          },
+          "feasible": true,
+          "nondominated": true,
+          "score": 0.78125
+        },
+        {
+          "id": "P2",
+          "label": "合并第 1–2 段 + 保留第 3 段",
+          "grouping": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "groupCount": 2,
+          "errors": {
+            "a": 0.020833333333333332,
+            "b": 0.005208333333333333
+          },
+          "feasible": true,
+          "nondominated": true,
+          "score": 0.8333333333333333
+        }
+      ]
+    }
+  },
+  "stamp": "ec84d915"
+}

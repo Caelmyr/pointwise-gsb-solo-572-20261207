@@ -1,0 +1,324 @@
+{
+  "format": "Tile Weft fog project/1",
+  "app": "Tile Weft fog studio",
+  "kind": "fog-resume-order",
+  "note": "雾台续做工程：当前未完工原稿 + 上一已采用成品（可能绑定更早的原稿 hash）。",
+  "draft": {
+    "width": 2,
+    "height": 2,
+    "segments": [
+      {
+        "id": "proof-seg-1",
+        "near": 0,
+        "far": 1,
+        "multiplier": 1,
+        "sourceId": "imp-mxczqla3-nbvyz"
+      },
+      {
+        "id": "proof-seg-2",
+        "near": 1,
+        "far": 2,
+        "multiplier": 1,
+        "sourceId": "proof-yellow"
+      },
+      {
+        "id": "proof-seg-3",
+        "near": 2,
+        "far": 3,
+        "multiplier": 0.5,
+        "sourceId": "proof-blue"
+      }
+    ]
+  },
+  "sources": {
+    "proof-red": {
+      "id": "proof-red",
+      "name": "校样红 (255,0,0) · 真实 PNG",
+      "kind": "proof-png",
+      "file": "sources/red-2x2.png",
+      "note": null,
+      "hash": "bd31b6dd",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    "proof-yellow": {
+      "id": "proof-yellow",
+      "name": "校样黄 (255,255,0) · 真实 PNG",
+      "kind": "proof-png",
+      "file": "sources/yellow-2x2.png",
+      "note": null,
+      "hash": "6229aac5",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255,
+          255,
+          255,
+          0,
+          255
+        ]
+      }
+    },
+    "proof-blue": {
+      "id": "proof-blue",
+      "name": "校样蓝 (0,0,255) · 真实 PNG",
+      "kind": "proof-png",
+      "file": "sources/blue-2x2.png",
+      "note": null,
+      "hash": "574aeb3d",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255
+        ]
+      }
+    },
+    "imp-mxczqla3-nbvyz": {
+      "id": "imp-mxczqla3-nbvyz",
+      "name": "red-2x2-edited.png",
+      "kind": "imported-png",
+      "file": "red-2x2-edited.png",
+      "note": null,
+      "hash": "388412d4",
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          255,
+          0,
+          0,
+          255,
+          190,
+          24,
+          48,
+          255
+        ]
+      }
+    }
+  },
+  "settings": {
+    "k": 2,
+    "dA": 1,
+    "dB": 2,
+    "limitA": 0.025,
+    "limitB": 0.02
+  },
+  "previousProduct": {
+    "format": "Tile Weft fog product/1",
+    "version": 1,
+    "width": 2,
+    "height": 2,
+    "depthMax": 3,
+    "groups": [
+      {
+        "near": 0,
+        "far": 1,
+        "rho": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rgb": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.7450980392156863,
+          0.09411764705882353,
+          0.18823529411764706
+        ]
+      },
+      {
+        "near": 1,
+        "far": 3,
+        "rho": [
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "rgb": [
+          0.6666666666666666,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.6666666666666666,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.6666666666666666,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.6666666666666666,
+          0.6666666666666666,
+          0.3333333333333333
+        ]
+      }
+    ],
+    "bake": {
+      "draftHash": "1fdfc15c",
+      "strategy": "balanced-minimax-normalized/v1",
+      "role": "adopted",
+      "createdAt": "2026-12-07T08:10:50.411Z",
+      "settings": {
+        "k": 2,
+        "dA": 1,
+        "dB": 2,
+        "limitA": 0.025,
+        "limitB": 0.02
+      },
+      "grouping": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "groupingLabel": "保留第 1 段 + 合并第 2–3 段",
+      "groupCount": 2,
+      "errors": {
+        "a": 0,
+        "b": 0.01031814046603056
+      },
+      "score": 0.5159070233015279,
+      "adoptedId": "P1",
+      "solver": {
+        "strategy": "balanced-minimax-normalized/v1",
+        "k": 2,
+        "dA": 1,
+        "dB": 2,
+        "limitA": 0.025,
+        "limitB": 0.02,
+        "adoptedId": "P1",
+        "candidates": [
+          {
+            "id": "P0",
+            "label": "全合并为 1 段（3 原段）",
+            "grouping": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "groupCount": 1,
+            "errors": {
+              "a": 0.017351593534932454,
+              "b": 0.0175173628676367
+            },
+            "feasible": true,
+            "nondominated": false,
+            "score": 0.8758681433818349
+          },
+          {
+            "id": "P1",
+            "label": "保留第 1 段 + 合并第 2–3 段",
+            "grouping": [
+              [
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "groupCount": 2,
+            "errors": {
+              "a": 0,
+              "b": 0.01031814046603056
+            },
+            "feasible": true,
+            "nondominated": true,
+            "score": 0.5159070233015279
+          },
+          {
+            "id": "P2",
+            "label": "合并第 1–2 段 + 保留第 3 段",
+            "grouping": [
+              [
+                0,
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "groupCount": 2,
+            "errors": {
+              "a": 0.020422033192361914,
+              "b": 0.0051055082980904784
+            },
+            "feasible": true,
+            "nondominated": true,
+            "score": 0.8168813276944765
+          }
+        ]
+      }
+    },
+    "stamp": "03113af3"
+  },
+  "savedAt": "2026-12-07T08:10:51.141Z",
+  "stamp": "a4cc0058"
+}

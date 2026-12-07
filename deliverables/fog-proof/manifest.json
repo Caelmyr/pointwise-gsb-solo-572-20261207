@@ -1,0 +1,211 @@
+{
+  "format": "Tile Weft fog-proof manifest/1",
+  "generatedAt": "2026-12-07T07:47:02.910Z",
+  "proof": {
+    "size": [
+      2,
+      2
+    ],
+    "intervals": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "multipliers": [
+      1,
+      1,
+      1
+    ],
+    "k": 2,
+    "dA": 1,
+    "dB": 2,
+    "limitA": 0.025,
+    "limitB": 0.02,
+    "entity": {
+      "object": "sources/green-object-2x2.png",
+      "depth": 1.5,
+      "pixel": [
+        0,
+        0
+      ],
+      "lowerBound": 0
+    }
+  },
+  "strategy": "balanced-minimax-normalized/v1",
+  "autonomousAdopted": {
+    "product": "products/product-keep-first-merge-last-two.json",
+    "grouping": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "errors": {
+      "a": 0,
+      "b": 0.015625
+    }
+  },
+  "alternativeReview": {
+    "product": "products/product-merge-first-two.json",
+    "grouping": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "errors": {
+      "a": 0.020833333333333332,
+      "b": 0.005208333333333333
+    }
+  },
+  "boundaries": {
+    "k1NoSolution": "none",
+    "tightCapsNoSolution": "none"
+  },
+  "expected": {
+    "errors": {
+      "mergeFirstTwo": {
+        "a": 0.020833333333333332,
+        "b": 0.005208333333333333
+      },
+      "keepFirstMergeLastTwo": {
+        "a": 0,
+        "b": 0.015625
+      },
+      "mergeAll": {
+        "a": 0.027777777777777776,
+        "b": 0.041666666666666664
+      }
+    },
+    "entityPacks": {
+      "mergeFirstTwo": -0.030330085889910707,
+      "keepFirstMergeLastTwo": 0.1464466094067262
+    },
+    "entityVerdicts": {
+      "mergeFirstTwo": false,
+      "keepFirstMergeLastTwo": true
+    }
+  },
+  "files": [
+    {
+      "path": "sources/red-2x2.png",
+      "bytes": 86,
+      "sha256": "de11064a1fe6798bb786999d9c0ed73dc92aa15971772899eaebf7df62bb1fe0"
+    },
+    {
+      "path": "sources/yellow-2x2.png",
+      "bytes": 86,
+      "sha256": "78e18a99eddb04e0123fb8aaafa4996f3cfa2acea02214841c68882c88932a33"
+    },
+    {
+      "path": "sources/blue-2x2.png",
+      "bytes": 86,
+      "sha256": "6bffa6d3e3af5863cae1ce51acca204ed73af1290077414042ee3c9db0a3bec8"
+    },
+    {
+      "path": "sources/green-object-2x2.png",
+      "bytes": 86,
+      "sha256": "810e4f6295fc22b2132cc7e014609572ebff7f0f8e5778db18832ad1bcbc5d62"
+    },
+    {
+      "path": "sources/red-2x2-edited.png",
+      "bytes": 86,
+      "sha256": "04869504ad87941415b83cc1b76f598790137cce733c951a8870a0abf3591272"
+    },
+    {
+      "path": "products/product-merge-first-two.json",
+      "bytes": 2884,
+      "sha256": "43b63c6e431b54f513c29c2936af614465ddfbcac62afe56bbbcb9fc88ffc49f"
+    },
+    {
+      "path": "products/product-keep-first-merge-last-two.json",
+      "bytes": 2846,
+      "sha256": "c869898c4b9fdb3cd59cafc4110eff5de4718fb63256f0af0cf800101938bf62"
+    },
+    {
+      "path": "renders/01-draft-full.png",
+      "bytes": 86,
+      "sha256": "08c7dffca50fbc8ef49bc4ae0a1e58cf1d482a419e09df0162a4c12cc8bc1378"
+    },
+    {
+      "path": "renders/02-reference-curtain-A-d1.png",
+      "bytes": 86,
+      "sha256": "adb1a883716c4d5f6089b5ad92c442aebf107386efdd39bdb66f920d619dd373"
+    },
+    {
+      "path": "renders/03-reference-curtain-B-d2.png",
+      "bytes": 86,
+      "sha256": "9b8f88c1103a156d4d527667c47fdf18a28999f1bcd97ade52af1812a12d6f98"
+    },
+    {
+      "path": "renders/04-product-merge-first-two-full.png",
+      "bytes": 86,
+      "sha256": "900771376ea0c2b7b2225cc47d3cf915758350f5620451424e7de9cbb0a097c7"
+    },
+    {
+      "path": "renders/05-product-merge-first-two-curtain-A-d1.png",
+      "bytes": 86,
+      "sha256": "de5990703453eb852e0fd88ae33b95c15081269a30ff001dc6f3cb410d09099d"
+    },
+    {
+      "path": "renders/06-product-merge-first-two-curtain-B-d2.png",
+      "bytes": 86,
+      "sha256": "43afb10d676babb9608511828ab142dbe1d8e401fab08ee8ef39027e7e22ac2a"
+    },
+    {
+      "path": "renders/10-entity-merge-first-two-green-d1p5.png",
+      "bytes": 86,
+      "sha256": "7ccd72e9640bc70f7467a8048de16d33c13192f2d1eec1ff362c0311f1cd5ec6"
+    },
+    {
+      "path": "renders/04-product-keep-first-merge-last-two-full.png",
+      "bytes": 86,
+      "sha256": "e1e8a6ffa0f879e1e1bb390f051d38bf3d48bcc0441b16f323304b89280b366b"
+    },
+    {
+      "path": "renders/05-product-keep-first-merge-last-two-curtain-A-d1.png",
+      "bytes": 86,
+      "sha256": "adb1a883716c4d5f6089b5ad92c442aebf107386efdd39bdb66f920d619dd373"
+    },
+    {
+      "path": "renders/06-product-keep-first-merge-last-two-curtain-B-d2.png",
+      "bytes": 86,
+      "sha256": "053c1777d70b93d3f0aac8369fda2ffff9711d05f0f98f80fbc192e3d59dfbdf"
+    },
+    {
+      "path": "renders/10-entity-keep-first-merge-last-two-green-d1p5.png",
+      "bytes": 86,
+      "sha256": "f5fdce3fd5a21e21db083260dda5bd1084806949cbf7d1e761f7e2040ea0aa5b"
+    },
+    {
+      "path": "renders/12-resume-edited-draft-full.png",
+      "bytes": 86,
+      "sha256": "b1700179af46fa790905a917a713d97e5ac7c9df61ce01f8e02e5be36a410113"
+    },
+    {
+      "path": "project/fog-resume-project.json",
+      "bytes": 5667,
+      "sha256": "c631cff1369d661662c067bba93133335ed8025397f15a8b47cdbc45b4725e51"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 6709,
+      "sha256": "c3020525dea0994f1cc38044308fb9ce7ecfb368a99968182cb64cd796e7c626"
+    }
+  ]
+}

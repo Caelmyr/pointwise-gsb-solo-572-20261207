@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile Weft — 体积雾材质工作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fog.css">
+</head>
+<body>
+<header class="fog-header">
+  <div class="mark">TW</div>
+  <div>
+    <h1>Tile Weft · 体积雾</h1>
+    <p>可插入实体遮挡的深度雾稿 · 相邻组合交接 · 双误差自主采用</p>
+  </div>
+  <nav class="fog-nav" aria-label="页面导航">
+    <a href="index.html">RGBA 拼片工作台</a>
+    <a href="fog.html" class="active">体积雾工作台</a>
+    <a href="entity.html">独立放入实体</a>
+    <a href="resume.html">390px 续做页</a>
+  </nav>
+</header>
+<div id="fog-studio"></div>
+<footer class="fog-footer">
+  全部业务运行于原生 HTML/CSS/JavaScript 与浏览器 API：无框架、无 CDN、无业务后端、无构建步骤。
+  雾色为 RGB 字节/255 线性值；浮点判定容差 1e-9；PNG 仅在导出时乘 255 四舍五入为不透明 RGB。
+  校样制品与可续工程见 <code>deliverables/fog-proof/</code>，回归：<code>node --test --test-reporter=tap</code>。
+</footer>
+<script type="module" src="src/fog/studio-boot.mjs"></script>
+</body>
+</html>

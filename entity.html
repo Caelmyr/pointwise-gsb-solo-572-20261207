@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile Weft — 成品放入实体</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fog.css">
+</head>
+<body>
+<header class="fog-header">
+  <div class="mark">TW</div>
+  <div>
+    <h1>Tile Weft · 放入实体</h1>
+    <p>只打开实际深度成品 JSON 与一张自己的不透明物体 PNG，按成品区间重渲整幅图</p>
+  </div>
+  <nav class="fog-nav" aria-label="页面导航">
+    <a href="index.html">RGBA 拼片工作台</a>
+    <a href="fog.html">体积雾工作台</a>
+    <a href="entity.html" class="active">独立放入实体</a>
+    <a href="resume.html">390px 续做页</a>
+  </nav>
+</header>
+<div class="entity-wrap">
+  <div class="error-box" id="entity-error" role="alert"></div>
+  <div class="entity-grid">
+    <aside class="fog-panel">
+      <section class="card">
+        <h2>① 实际深度成品（JSON 浮点载荷）</h2>
+        <p class="hint">本入口不接收发送方原段、旧黑幕 PNG 或任何缓存结论；成品必须通过校验戳、连续区间与 rho/RGB 范围核验。</p>
+        <label class="file-btn btn" for="product-file">选择成品 JSON<input id="product-file" type="file" accept="application/json,.json" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+        <div class="entity-actions">
+          <button type="button" class="mini-btn" id="btn-load-g1" data-testid="load-product-g1">载入交付复核件 G1（合并前两段）</button>
+          <button type="button" class="mini-btn gold" id="btn-load-g2" data-testid="load-product-g2">载入交付采用件 G2（合并后两段）</button>
+        </div>
+        <div class="info-box" id="product-info">待补：尚未打开深度成品。</div>
+      </section>
+      <section class="card">
+        <h2>② 自己的不透明物体 PNG</h2>
+        <p class="hint">物体为与成品同尺寸的 RGBA8 不透明图（所有 alpha=255）；它是位于深度 d 的遮挡平面，按规则只累积 [0,d) 的雾，最后加 T×物体 RGB。</p>
+        <label class="file-btn btn" for="object-file">选择物体 PNG<input id="object-file" type="file" accept="image/png" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+        <div class="entity-actions">
+          <button type="button" class="mini-btn" id="btn-load-green" data-testid="load-green-object">载入校样全绿物体 2×2</button>
+        </div>
+        <div class="info-box" id="object-info">待补：尚未装入物体 PNG。</div>
+      </section>
+      <section class="card">
+        <h2>③ 深度、像素与用途下限</h2>
+        <div class="input-grid">
+          <label class="field">物体深度 d（0..最远端，端点可取）
+            <input id="in-d" type="number" step="any" value="1.5" data-testid="entity-d">
+          </label>
+          <label class="field">下限 R−G（有号）
+            <input id="in-q" type="number" step="any" value="0" data-testid="entity-q">
+          </label>
+          <label class="field">像素 x
+            <input id="in-px" type="number" step="1" value="0" data-testid="entity-px">
+          </label>
+          <label class="field">像素 y
+            <input id="in-py" type="number" step="1" value="0" data-testid="entity-py">
+          </label>
+        </div>
+        <p class="hint">判定：当前真实物体雾景在所选像素的 R−G ≥ 下限（浮点容差 1e-9）即“可用”；越界或成品/物体未装为“待补/越界”，不臆测。</p>
+        <button type="button" class="primary" id="btn-export-entity" data-testid="export-entity-png">导出当前实体雾景 PNG</button>
+      </section>
+    </aside>
+    <section class="entity-stage">
+      <h2 style="font-size:14px;letter-spacing:.8px;color:#5a6d70;margin:0 0 14px">④ 按成品区间实际重渲的整幅图</h2>
+      <div class="entity-canvas-frame">
+        <canvas id="entity-canvas" width="2" height="2" data-testid="entity-canvas"></canvas>
+        <div class="canvas-note show" id="entity-note">待补：请先打开成品并装入物体。</div>
+      </div>
+      <div class="verdict pending" id="verdict" data-testid="entity-verdict">待补</div>
+      <pre class="readout" id="readout" data-testid="entity-readout">等待输入…</pre>
+    </section>
+  </div>
+</div>
+<footer class="fog-footer">
+  实体判定只来自当前成品与当前物体的真实浮点重渲；不使用同源、总透过率或两个黑幕是否过线代替。
+</footer>
+<script type="module" src="src/fog/entity-page.mjs"></script>
+</body>
+</html>
