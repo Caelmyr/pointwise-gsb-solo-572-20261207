@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Weft — receive workspace</title><link rel="stylesheet" href="style.css">
+<header><div class="mark">TW</div><div><h1>Receive workspace</h1><p>Independent stream receiver · bytes only · no sender original, no loaded image, no canvas</p></div></header>
+<main style="grid-template-columns:1fr;max-width:390px;margin:0 auto"><section><h2>Streaming PNG receiver</h2><p class="quiet">Feed a selected PNG or arbitrary contiguous fragments, one piece at a time. Nothing is known until its chunk CRC passes; complete requires the full verified tail.</p><div id="workspaces"></div><p><a href="index.html">← back to the Tile Weft workbench</a></p><h2>Fixed 16×16 proof</h2><div class="buttons"><a class="file" href="proof/proof-flat.png" download>Download non-interlaced PNG</a><a class="file" href="proof/proof-adam7.png" download>Download Adam7 PNG</a><a class="file" href="proof/proof-adam7-first600.bin" download>Download Adam7 first 600 bytes</a><a class="file" href="proof/proof-flat-first600.bin" download>Download flat first 600 bytes</a><a class="file" href="proof/proof-mask-adam7-first600.json" download>Download first-600 known mask</a></div></section></main>
+<script type="module">
+import {mountReceiverWorkspace} from './src/stream/ui.mjs';
+const root=document.getElementById('workspaces');
+mountReceiverWorkspace(root,{index:1,onRegister:()=>{
+ const note=document.createElement('p');note.className='quiet';note.textContent='This standalone workspace keeps the source locally; use Save then open it from the main workbench to adopt windows onto a canvas.';root.before(note);
+}});
+</script>

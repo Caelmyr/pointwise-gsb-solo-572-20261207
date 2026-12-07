@@ -1,4 +1,4 @@
-export {empty,register,prepare,apply,rebuild,undo} from './state.mjs';
+export {empty,register,registerStream,prepare,prepareStream,apply,rebuild,undo} from './state.mjs';
 import {rebuild,prepare,apply} from './state.mjs';
 import {pixel} from '../pixels/service.mjs';
 export function coverage(state){return {total:state.owners.length,covered:state.owners.filter(Boolean).length,missing:state.owners.flatMap((v,i)=>v?[]:[i])};}

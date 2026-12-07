@@ -1,0 +1,29 @@
+{
+  "default": {
+    "adopted": "nonInterlaced",
+    "feasible": [
+      "nonInterlaced",
+      "adam7"
+    ],
+    "tradeoff": {
+      "adopted": "nonInterlaced",
+      "sacrificed": "adam7",
+      "adoptedTotal": 96,
+      "adoptedRect": 0,
+      "otherTotal": 64,
+      "otherRect": 16,
+      "note": "Adopted non-interlaced scanlines for 96 total confirmed pixels; it gives up the adam7 rectangle advantage (16 vs 0 in-rectangle pixels)."
+    }
+  },
+  "rectLineOne": {
+    "adopted": "adam7",
+    "feasible": [
+      "adam7"
+    ]
+  },
+  "totalLineEighty": {
+    "adopted": null,
+    "feasible": [],
+    "reason": "no-feasible-encoding"
+  }
+}

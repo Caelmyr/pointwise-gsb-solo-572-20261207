@@ -1,11 +1,26 @@
 import {pixel,raster,fingerprint} from '../pixels/service.mjs';
-export function inspectPixels(image,owners,sources){
+import {reparseStream} from '../stream/source.mjs';
+export function inspectPixels(image,owners,sources,streams={}){
  raster(image.width,image.height,image.data);
  if(!Array.isArray(owners)||owners.length!==image.width*image.height)throw Error('Ownership raster required.');
+ const streamParsed={};
+ for(const [id,raw] of Object.entries(streams??{}))streamParsed[id]=reparseStream(raw).receiver;
  const errors=[],missing=[];
  for(let i=0;i<owners.length;i++){
   const x=i%image.width,y=Math.floor(i/image.width),actual=pixel(image,x,y),owner=owners[i];
   if(!owner){missing.push(i);if(actual.some(v=>v!==0))errors.push({x,y,reason:'unowned-visible-pixel'});continue;}
+  if(owner.stream!==undefined){
+   // Confirmed transparent stream sources are legal owners and must not be
+   // merged with the uncovered-canvas state (owner === null).
+   const receiver=streamParsed[owner.stream];
+   if(!receiver)throw Error('Stream source binding is missing.');
+   if(receiver.quarantined){errors.push({x,y,reason:'quarantined-stream-source'});continue;}
+   if(!receiver.isKnown(owner.x,owner.y)){errors.push({x,y,reason:'stream-source-not-received'});continue;}
+   let expected;
+   try{expected=receiver.pixel(owner.x,owner.y);}catch{errors.push({x,y,reason:'stream-source-coordinate'});continue;}
+   if(expected.some((v,c)=>v!==actual[c]))errors.push({x,y,reason:'pixel-mismatch',expected,actual});
+   continue;
+  }
   const source=sources[owner.source];
   if(!source||fingerprint(source.image)!==owner.hash){errors.push({x,y,reason:'source-binding'});continue;}
   let expected;
