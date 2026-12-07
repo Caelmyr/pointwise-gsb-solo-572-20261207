@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Weft — layer compositing workbench</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layers.css">
+<header><div class="mark">TW</div><div><h1>Tile Weft Layers</h1><p>Float premultiplied compositing · swappable backgrounds · lossy handoff packages</p></div><nav><a href="index.html">Quilt workbench</a><a href="receiver.html">Re-background receiver</a></nav></header>
+<main><aside>
+<h2>01 / Project and sources</h2>
+<div class="grid"><label>Width<input id="pw" type="number" min="1" max="128" value="2"></label><label>Height<input id="ph" type="number" min="1" max="128" value="2"></label></div>
+<button id="new-project">New same-size layer project</button>
+<label class="file">Import RGBA8 PNG as layer<input id="import-layer" type="file" accept="image/png"></label>
+<label class="file">Adopt current quilt PNG<input id="import-quilt" type="file" accept="image/png"></label>
+<label class="file">Open editable layer project<input id="open-project" type="file" accept="application/json"></label>
+<h2>02 / Layer stack <span class="quiet-inline" id="layer-count"></span></h2>
+<div id="layer-list"></div>
+<h2>02b / Edit one source pixel</h2>
+<label>Target layer number<input id="px-layer" type="number" min="0" value="0"></label>
+<div class="grid"><label>x<input id="px-x" type="number" min="0" value="0"></label><label>y<input id="px-y" type="number" min="0" value="0"></label></div>
+<div class="grid"><label>R 0..255<input id="px-r" type="number" min="0" max="255" value="255"></label><label>G<input id="px-g" type="number" min="0" max="255" value="0"></label></div>
+<div class="grid"><label>B<input id="px-b" type="number" min="0" max="255" value="0"></label><label>A<input id="px-a" type="number" min="0" max="255" value="255"></label></div>
+<button id="px-apply">Write RGBA8 pixel</button>
+<h2>03 / Handoff inputs</h2>
+<label>Maximum handed layers K<input id="K" type="number" min="1" max="16" value="2"></label>
+<div class="grid"><label>Error line A<input id="limA" type="number" step="any" value="0.05"></label><label>Error line B<input id="limB" type="number" step="any" value="0.06"></label></div>
+<label class="file">Opaque background A PNG<input id="bgA" type="file" accept="image/png"></label>
+<label class="file">Opaque background B PNG<input id="bgB" type="file" accept="image/png"></label>
+<div class="quiet" id="bg-status"></div>
+<div class="quiet" id="error" role="alert"></div>
+</aside>
+<section>
+<div class="bar"><h2>04 / Real float composite preview</h2><span id="status"></span></div>
+<div class="canvases layers-preview">
+<figure><canvas id="preview-transparent"></canvas><figcaption>Visible stack over full transparency</figcaption></figure>
+<figure><canvas id="preview-A"></canvas><figcaption>Recomposited on background A</figcaption></figure>
+<figure><canvas id="preview-B"></canvas><figcaption>Recomposited on background B</figcaption></figure>
+</div>
+<p id="probe" class="quiet"></p>
+<div class="buttons">
+<button id="analyze">Analyze handoff candidates</button>
+<button id="adopt">Autonomously adopt one package</button>
+<button id="bake-alt">Bake the other non-dominated package</button>
+<button id="undo">Undo edit</button><button id="redo">Redo edit</button>
+<button id="save-project">Save editable project</button>
+<button id="png-A">PNG on A</button><button id="png-B">PNG on B</button>
+</div>
+<h2>05 / Candidate ledger and adoption</h2>
+<pre id="ledger"></pre>
+<h2>06 / Delivered package</h2>
+<div class="buttons"><button id="save-package" disabled>Save adopted package JSON</button><button id="save-alt" disabled>Save alternative package JSON</button><button id="view-old">View previous delivered package</button></div>
+<pre id="package-view"></pre>
+</section></main>
+<footer>Premultiplied Float64 RGBA throughout · RGB bytes ÷255 are the only colour conversion · quantisation happens at PNG export only</footer>
+<script type="module" src="src/layers/entry.mjs"></script></html>

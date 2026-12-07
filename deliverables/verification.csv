@@ -1,0 +1,3 @@
+package,background,errorA,errorB,green-pixel-00-r,green-pixel-00-g,green-r-minus-g
+bottom-two,A/B measured,0.005208333333333333,0.052083333333333336,0.375,0.25,0.125
+top-two,A/B measured,0.041666666666666664,0.046875,0.25,0.375,-0.125

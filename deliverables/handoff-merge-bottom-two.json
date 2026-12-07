@@ -1,0 +1,110 @@
+{
+  "format": "Tile Weft Handoff/1",
+  "width": 2,
+  "height": 2,
+  "groups": [
+    {
+      "index": 0,
+      "mode": "normal",
+      "sourceLayers": [
+        0,
+        1
+      ],
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          0.75,
+          0.25,
+          0,
+          0.75,
+          0.75,
+          0.25,
+          0,
+          0.75,
+          0.75,
+          0.25,
+          0,
+          0.75,
+          0.75,
+          0.25,
+          0,
+          0.75
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "mode": "multiply",
+      "sourceLayers": [
+        2
+      ],
+      "image": {
+        "width": 2,
+        "height": 2,
+        "data": [
+          0,
+          0,
+          0.5,
+          0.5,
+          0,
+          0,
+          0.5,
+          0.5,
+          0,
+          0,
+          0.5,
+          0.5,
+          0,
+          0,
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "projectLayerOrder": [
+      0,
+      1,
+      2
+    ],
+    "visibleLayerOrder": [
+      0,
+      1,
+      2
+    ],
+    "partition": [
+      2,
+      1
+    ],
+    "merged": [
+      {
+        "group": 0,
+        "sourceLayers": [
+          0,
+          1
+        ],
+        "lossyMerge": true
+      },
+      {
+        "group": 1,
+        "sourceLayers": [
+          2
+        ],
+        "lossyMerge": false
+      }
+    ],
+    "note": "Multi-layer groups are lossy merges composited on full transparency; they are not original operations."
+  },
+  "errors": {
+    "A": 0.005208333333333333,
+    "B": 0.052083333333333336,
+    "limits": {
+      "A": 0.05,
+      "B": 0.06
+    },
+    "tolerance": 1e-9
+  },
+  "stamp": "491c740d"
+}

@@ -1,0 +1,27 @@
+nav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#dfca7c;text-decoration:none;border:1px solid #46606a;padding:8px 12px;font-size:13px}
+nav a:hover{background:#22404a}
+.quiet-inline{font-size:12px;color:#8a6f63;font-weight:normal}
+.layer-row{border:1px solid #d3d8d2;background:#fafaf6;padding:10px;margin-bottom:10px}
+.layer-row select,.layer-row input[type=number]{margin:6px 0;padding:7px}
+.layer-row label.inline{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
+.layer-row label.inline input{width:auto}
+.mini-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.mini-buttons button{padding:5px 10px;font-size:12px}
+.layers-preview{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.layers-preview.single{grid-template-columns:minmax(220px,420px)}
+.layers-preview canvas{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#layer-list:empty::after{content:'No layers yet — import an RGBA PNG.';color:#8a6f63;font-size:12px}
+@media(max-width:750px){
+ nav{margin-left:0;width:100%}
+ .layers-preview{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ main{padding:8px;gap:8px}
+ aside,section{padding:12px}
+ header{flex-wrap:wrap;padding:14px 12px}
+ h1{font-size:19px}
+ .buttons{gap:6px}
+ .buttons button,.buttons .file{flex:1 1 140px}
+ .grid{grid-template-columns:1fr 1fr}
+}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Weft — independent re-background receiver</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layers.css">
+<header><div class="mark">TW</div><div><h1>Re-background Receiver</h1><p>Opens only a delivered handoff package and your own opaque background</p></div><nav><a href="index.html">Quilt workbench</a><a href="layers.html">Layer workbench</a></nav></header>
+<main><aside>
+<h2>01 / Independent inputs</h2>
+<label class="file">Open delivered handoff package JSON<input id="open-package" type="file" accept="application/json"></label>
+<label class="file">Open your opaque background PNG<input id="open-bg" type="file" accept="image/png"></label>
+<div class="quiet" id="error" role="alert"></div>
+<h2>02 / Pixel availability query</h2>
+<p class="quiet-inline">Rule: signed red-minus-green of the actual float composite at one pixel; no absolute value.</p>
+<div class="grid"><label>x<input id="qx" type="number" min="0" value="0"></label><label>y<input id="qy" type="number" min="0" value="0"></label></div>
+<label>Minimum signed difference (R−G)<input id="qth" type="number" step="any" value="0.0625"></label>
+<button id="query">Evaluate pixel</button>
+<h2>03 / Export</h2>
+<button id="export-png">Download recomposited PNG</button>
+</aside>
+<section>
+<div class="bar"><h2>04 / Actual composite on your background</h2><span id="status"></span></div>
+<div class="canvases layers-preview single"><figure><canvas id="result"></canvas><figcaption>Recomposited from the package's own float premultiplied pixels</figcaption></figure></div>
+<pre id="verdict"></pre>
+<h2>Package evidence</h2>
+<pre id="evidence"></pre>
+</section></main>
+<footer>Sender A/B error stamps are shown for traceability only and never certify this new background use</footer>
+<script type="module" src="src/layers/receiver-entry.mjs"></script></html>

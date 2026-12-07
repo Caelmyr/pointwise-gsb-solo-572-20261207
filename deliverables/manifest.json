@@ -1,0 +1,55 @@
+{
+  "calibration": "2x2 red/yellow/blue, opacity 1/2, all multiply; A=red, B=blue; K=2",
+  "hardLines": {
+    "A": 0.05,
+    "B": 0.06
+  },
+  "candidates": [
+    {
+      "partition": "3",
+      "errorA": 0.010416666666666666,
+      "errorB": 0.052083333333333336,
+      "feasible": true,
+      "fractions": {
+        "A": "1/96",
+        "B": "5/96"
+      }
+    },
+    {
+      "partition": "1,2",
+      "errorA": 0.041666666666666664,
+      "errorB": 0.046875,
+      "feasible": true,
+      "fractions": {
+        "A": "1/24",
+        "B": "3/64"
+      }
+    },
+    {
+      "partition": "2,1",
+      "errorA": 0.005208333333333333,
+      "errorB": 0.052083333333333336,
+      "feasible": true,
+      "fractions": {
+        "A": "1/192",
+        "B": "5/96"
+      }
+    }
+  ],
+  "nonDominated": [
+    "1,2",
+    "2,1"
+  ],
+  "adopted": "merge-top-two (partition 1,2)",
+  "adoptionBasis": "Deterministic autonomous rule over feasible non-dominated packages: minimise the worst normalised error (error / hard line), then the sum of normalised errors, then fewer groups, then the lexicographically smallest cut pattern. Here 1,2 has the smaller worst-normalised error (0.833 vs 0.868) because it keeps more margin on background B.",
+  "alternative": "merge-bottom-two is baked as the other non-dominated package for comparison; it sacrifices less on A but more on B",
+  "conflictNote": "The two packages trade backgrounds against each other: 2,1 is best on A (1/192) but uses the full B hard line (5/96); 1,2 is best on B (3/64) but costs more on A (1/24). Neither dominates the other.",
+  "dominated": {
+    "all-in-one": {
+      "partition": "3",
+      "errorA": 0.010416666666666666,
+      "errorB": 0.052083333333333336,
+      "reason": "dominated by merge-bottom-two: equal B error, larger A error"
+    }
+  }
+}
