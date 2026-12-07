@@ -1,0 +1,33 @@
+{
+  "pareto": [
+    {
+      "opaque": [
+        0,
+        100
+      ],
+      "globalMse": 4004.1666666666665,
+      "windowMse": 0
+    },
+    {
+      "opaque": [
+        0,
+        255
+      ],
+      "globalMse": 1666.6666666666667,
+      "windowMse": 10000
+    }
+  ],
+  "adopted": [
+    0,
+    100
+  ],
+  "themeA": {
+    "delta": 255,
+    "status": "usable"
+  },
+  "themeB": {
+    "delta": -255,
+    "status": "unusable"
+  },
+  "quantized0255": "unusable"
+}

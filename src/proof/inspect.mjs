@@ -7,7 +7,7 @@ export function inspectPixels(image,owners,sources){
   const x=i%image.width,y=Math.floor(i/image.width),actual=pixel(image,x,y),owner=owners[i];
   if(!owner){missing.push(i);if(actual.some(v=>v!==0))errors.push({x,y,reason:'unowned-visible-pixel'});continue;}
   const source=sources[owner.source];
-  if(!source||fingerprint(source.image)!==owner.hash){errors.push({x,y,reason:'source-binding'});continue;}
+  if(!source||source.hash!==owner.hash){errors.push({x,y,reason:'source-binding'});continue;}
   let expected;
   try{expected=pixel(source.image,owner.x,owner.y);}catch{errors.push({x,y,reason:'source-coordinate'});continue;}
   if(!expected[3])errors.push({x,y,reason:'unsupported-source'});

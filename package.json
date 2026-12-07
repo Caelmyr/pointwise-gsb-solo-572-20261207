@@ -1,1 +1,1 @@
-{"name":"tile-weft","version":"1.0.0","type":"module","scripts":{"test":"node --test --test-reporter=tap"},"private":true}
+{"name":"tile-weft","version":"2.0.0","type":"module","scripts":{"test":"node --test --test-reporter=tap","artifacts":"node tools/build-artifacts.mjs && node tools/verify-artifacts.mjs"},"private":true}

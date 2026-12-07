@@ -1,4 +1,71 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Weft — texture quilting</title><link rel="stylesheet" href="style.css">
-<header><div class="mark">TW</div><div><h1>Tile Weft</h1><p>Pixel sources · overlapping patches · visible seams</p></div></header>
-<main><aside><h2>01 / Source window</h2><label>Texture<select id="source"></select></label><canvas id="source-image"></canvas><label class="file">Import RGBA PNG<input id="import" type="file" accept="image/png"></label><div class="grid"><label>Source x<input id="sx" type="number" value="0"></label><label>Source y<input id="sy" type="number" value="0"></label><label>Width<input id="sw" type="number" value="12"></label><label>Height<input id="sh" type="number" value="12"></label></div><label>Rotate<select id="turn"><option value="0">0°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option></select></label><h2>02 / Place and join</h2><div class="grid"><label>Canvas x<input id="dx" type="number" value="0"></label><label>Canvas y<input id="dy" type="number" value="0"></label><label>Left overlap<input id="left" type="number" value="0"></label><label>Top overlap<input id="top" type="number" value="0"></label></div><button id="preview">Preview seam</button><button id="apply" disabled>Apply patch</button><div class="quiet" id="error" role="alert"></div><pre id="plan"></pre></aside>
-<section><div class="bar"><h2>03 / Quilt</h2><span id="status"></span></div><div class="canvases"><figure><canvas id="result-image"></canvas><figcaption>Applied pixels · click to inspect origin</figcaption></figure><figure><canvas id="preview-image" width="20" height="20"></canvas><figcaption>Preview · does not alter applied pixels</figcaption></figure></div><p id="probe" class="quiet"></p><div class="buttons"><button id="undo">Undo patch</button><button id="reset">New canvas</button><button id="png">Download PNG</button><button id="csv">Source CSV</button><button id="save">Save project</button><label class="file">Open project<input id="open" type="file" accept="application/json"></label></div><details><summary>Applied seam history</summary><pre id="history"></pre></details><h2>04 / Independent raster check</h2><p>Check source ownership, then read an actual downloaded PNG back into this page.</p><div class="buttons"><button id="check">Check applied pixels</button><label class="file">Inspect received PNG<input id="received" type="file" accept="image/png"></label></div><pre id="proof"></pre></section></main><footer>RGBA8 · source coordinates are integer pixels · seam costs are mean squared RGB differences</footer><script type="module" src="src/entry.mjs"></script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Weft — indexed texture quilting</title><link rel="stylesheet" href="style.css">
+<header><div class="mark">TW</div><div><h1>Tile Weft</h1><p>Indexed-color textures · finite palettes · theme by index</p></div></header>
+<main>
+<aside>
+ <h2>01 / Source window</h2>
+ <label>Texture<select id="source"></select></label>
+ <canvas id="source-image"></canvas>
+ <label class="file">Import RGBA PNG<input id="import" type="file" accept="image/png"></label>
+ <label class="file">Import indexed PNG (color type 3)<input id="import-indexed" type="file" accept="image/png"></label>
+ <div class="grid"><label>Source x<input id="sx" type="number" value="0"></label><label>Source y<input id="sy" type="number" value="0"></label><label>Width<input id="sw" type="number" value="12"></label><label>Height<input id="sh" type="number" value="12"></label></div>
+ <label>Rotate<select id="turn"><option value="0">0°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option></select></label>
+
+ <h2>02 / Indexed-color order</h2>
+ <label>Candidate RGB colors, one per line as r,g,b<textarea id="candidates" rows="3">0,0,0
+100,100,100
+255,255,255</textarea></label>
+ <div class="grid"><label>Max slots K (incl. transparent)<input id="K" type="number" min="2" max="5" value="3"></label>
+ <label>Longest side ≤<input id="maxside" type="number" min="1" max="128" value="128"></label></div>
+ <div class="grid"><label>Window x<input id="wx" type="number" value="0"></label><label>Window y<input id="wy" type="number" value="0"></label>
+ <label>Window w<input id="ww" type="number" value="1"></label><label>Window h<input id="wh" type="number" value="1"></label></div>
+ <div class="grid"><label>Whole-image MSE cap<input id="gbudget" type="number" value="5000"></label>
+ <label>Window MSE cap<input id="wbudget" type="number" value="10000"></label></div>
+ <button id="run-order">Adopt indexed palette</button>
+
+ <h2>03 / Place and join</h2>
+ <div class="grid"><label>Canvas x<input id="dx" type="number" value="0"></label><label>Canvas y<input id="dy" type="number" value="0"></label>
+ <label>Left overlap<input id="left" type="number" value="0"></label><label>Top overlap<input id="top" type="number" value="0"></label></div>
+ <button id="preview">Preview seam</button>
+ <button id="apply" disabled>Apply patch</button>
+ <div class="quiet" id="error" role="alert"></div>
+ <pre id="plan"></pre>
+
+ <h2>04 / Slot edit (same palette identity)</h2>
+ <label>Indexed source<select id="slot-source"></select></label>
+ <div class="grid"><label>Slot (1..opaque)<input id="slot-n" type="number" min="1" value="2"></label>
+ <label>New r,g,b<input id="slot-rgb" value="200,200,200"></label></div>
+ <button id="edit-slot">Edit slot color</button>
+ <label class="file">Download indexed source PNG<input id="save-indexed" type="button"></label>
+</aside>
+<section>
+ <div class="bar"><h2>05 / Quilt</h2><span id="status"></span></div>
+ <div class="canvases"><figure><canvas id="result-image"></canvas><figcaption>Applied pixels · click to inspect origin</figcaption></figure>
+ <figure><canvas id="preview-image" width="20" height="20"></canvas><figcaption>Preview · does not alter applied pixels</figcaption></figure></div>
+ <p id="probe" class="quiet"></p>
+ <div class="buttons"><button id="undo">Undo</button><button id="reset">New canvas</button>
+ <button id="png">Download canvas PNG</button><button id="csv">Source CSV</button>
+ <button id="save">Save project</button><label class="file">Open project<input id="open" type="file" accept="application/json"></label></div>
+ <details><summary>Applied history</summary><pre id="history"></pre></details>
+
+ <h2>06 / Order result and error ledger</h2><pre id="order-report"></pre>
+
+ <h2>07 / Independent raster check</h2>
+ <p>Check source ownership, then read an actual downloaded PNG back into this page.</p>
+ <div class="buttons"><button id="check">Check applied pixels</button>
+ <label class="file">Inspect received PNG<input id="received" type="file" accept="image/png"></label></div>
+ <pre id="proof"></pre>
+
+ <h2>08 / Independent theme desk</h2>
+ <p>Loads only a real indexed PNG and a replacement palette. No sender index arrays, original image or adopted objects are used.</p>
+ <label class="file">Indexed PNG to re-theme<input id="theme-file" type="file" accept="image/png"></label>
+ <label>Replacement RGB per slot (one r,g,b per line, slot 0 first)<textarea id="theme-palette" rows="3">0,0,0
+0,0,0
+255,255,255</textarea></label>
+ <div class="grid"><label>Foreground x,y<input id="fg" value="1,0"></label><label>Background x,y<input id="bg" value="0,0"></label>
+ <label>Signed gray floor (fg−bg)<input id="mindelta" type="number" value="150"></label></div>
+ <button id="run-theme">Generate theme and decide</button>
+ <button id="save-theme" disabled>Download themed PNG</button>
+ <pre id="theme-report"></pre>
+</section></main>
+<footer>Color type 3 PNG · slot 0 transparent · filters run on packed bytes · gray is the unweighted RGB average</footer>
+<script type="module" src="src/entry.mjs"></script></html>

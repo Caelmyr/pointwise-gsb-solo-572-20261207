@@ -1,6 +1,7 @@
 export {rectangle,intersection,contains,area,rotatedSize,localToSource,sourceToLocal,coordinates,neighbors,translate,bounds} from './transform.mjs';
 import {rectangle,intersection,contains,rotatedSize,localToSource,coordinates,bounds} from './transform.mjs';
 import {validateSource,pixel} from '../pixels/service.mjs';
+import {indexedPixel} from '../indexed/service.mjs';
 export function patch(source,window,turn=0){
  const src=validateSource(source);rectangle(window.x,window.y,window.width,window.height);
  if(window.x<0||window.y<0||window.x+window.width>src.image.width||window.y+window.height>src.image.height)throw Error('Patch exceeds real source.');
@@ -10,8 +11,10 @@ export function patch(source,window,turn=0){
 export function footprint(tile,x,y){return rectangle(x,y,tile.width,tile.height);}
 export function patchPixel(source,tile,u,v){
  const src=validateSource(source);if(src.hash!==tile.hash||src.id!==tile.source)throw Error('Patch source is stale.');
- const pos=localToSource(tile.window,tile.turn,u,v),rgba=pixel(src.image,pos.x,pos.y);
- return {...pos,rgba,supported:rgba[3]>0};
+ const pos=localToSource(tile.window,tile.turn,u,v);
+ const rgba=src.kind==='indexed'?indexedPixel(src,pos.x,pos.y):pixel(src.image,pos.x,pos.y);
+ const slot=src.kind==='indexed'?src.indices[pos.y*src.image.width+pos.x]:null;
+ return {...pos,rgba,supported:rgba[3]>0,slot};
 }
 export function placement(source,tile,x,y,width,height){
  if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+tile.width>width||y+tile.height>height)throw Error('Patch exceeds canvas.');

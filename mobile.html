@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1"><title>Tile Weft · 390px continue</title><link rel="stylesheet" href="style.css">
+<header><div class="mark">TW</div><div><h1>Continue on device</h1><p>Rebuilds from real bytes, originals and history</p></div></header>
+<main class="phone">
+ <section>
+  <h2>Open a saved project</h2>
+  <label class="file">Project JSON<input id="open" type="file" accept="application/json"></label>
+  <div class="quiet" id="error" role="alert"></div>
+  <canvas id="result-image"></canvas>
+  <p id="status" class="quiet"></p>
+
+  <h2>Continue editing</h2>
+  <label>Indexed source<select id="slot-source"></select></label>
+  <div class="grid"><label>Slot<input id="slot-n" type="number" min="1" value="2"></label>
+  <label>New r,g,b<input id="slot-rgb" value="200,200,200"></label></div>
+  <div class="buttons"><button id="edit-slot">Edit slot</button><button id="undo">Undo</button></div>
+
+  <h2>Place another patch</h2>
+  <label>Source<select id="source"></select></label>
+  <div class="grid"><label>Src x<input id="sx" type="number" value="0"></label><label>Src y<input id="sy" type="number" value="0"></label>
+  <label>W<input id="sw" type="number" value="2"></label><label>H<input id="sh" type="number" value="1"></label></div>
+  <div class="grid"><label>Turn<select id="turn"><option value="0">0°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option></select></label>
+  <label>Canvas x<input id="dx" type="number" value="0"></label></div>
+  <div class="grid"><label>Canvas y<input id="dy" type="number" value="5"></label><label>Left<input id="left" type="number" value="0"></label></div>
+  <label>Top overlap<input id="top" type="number" value="0"></label>
+  <div class="buttons"><button id="apply">Apply patch</button><button id="png">Canvas PNG</button><button id="save">Save project</button></div>
+
+  <h2>Re-verified theme jobs</h2><pre id="themes"></pre>
+  <details><summary>Replayed history</summary><pre id="history"></pre></details>
+ </section>
+</main>
+<footer>390px independent page · indices rebuilt from the index plane, never an RGBA cache</footer>
+<script type="module" src="src/mobile.mjs"></script></html>
