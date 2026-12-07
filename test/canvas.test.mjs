@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {source,texture,solid} from '../src/pixels/service.mjs';
+import {empty,register,prepare,apply,rebuild,undo,coverage,ownerAt,adopt,verifyReplay,unchangedOutside} from '../src/canvas/service.mjs';
+const init=()=>register(empty(8,8),source('A',texture('Weave',8)));
+const spec={source:'A',window:{x:0,y:0,width:6,height:6},turn:0,x:0,y:0,left:0,top:0};
+test('canvas / preview does not mark any real pixels as applied',()=>{const s=init(),p=prepare(s,spec);assert.equal(s.history.length,0);assert.equal(coverage(s).covered,0);assert.equal(p.changes.length,36);});
+test('canvas / real application records per pixel source ownership',()=>{const s=adopt(init(),spec);assert.equal(coverage(s).covered,36);assert.deepEqual(ownerAt(s,3,2),{source:'A',hash:s.sources.A.hash,x:3,y:2,step:0});});
+test('canvas / applying stale preview after another patch rejects',()=>{const s=init(),p=prepare(s,spec),next=apply(s,p);assert.throws(()=>apply(next,p));});
+test('canvas / two overlapping patches replay every prior source choice',()=>{let s=adopt(init(),spec);s=adopt(s,{...spec,window:{x:1,y:1,width:6,height:6},x:2,y:2,left:4,top:4});assert.deepEqual(verifyReplay(s),s);assert.equal(s.history.length,2);});
+test('canvas / undo restores actual prior pixels and source positions',()=>{const a=adopt(init(),spec),b=adopt(a,{...spec,window:{x:2,y:2,width:6,height:6},x:2,y:2,left:2,top:2});assert.deepEqual(undo(b),a);});
+test('canvas / tampered source ownership fails full replay',()=>{const s=adopt(init(),spec);s.owners[0].x=7;assert.throws(()=>verifyReplay(s));});
+test('canvas / source replacement under an existing ID is rejected',()=>{assert.throws(()=>register(init(),source('A',texture('Rings',8))));});
+test('canvas / transparent candidate cannot forge covered black pixels',()=>{const s=register(empty(8,8),source('T',solid(8,8,[0,0,0,0])));assert.throws(()=>prepare(s,{...spec,source:'T'}));assert.equal(coverage(s).covered,0);});
+test('canvas / applying a patch preserves all pixels outside its footprint',()=>{const s=init(),p=prepare(s,spec),after=apply(s,p);assert.ok(unchangedOutside(s,after,{x:0,y:0,width:6,height:6}));});
+test('canvas / a changed registered seam ledger cannot be reopened',()=>{const s=adopt(init(),spec);s.history[0].seams.cost=1;assert.throws(()=>rebuild(s));});

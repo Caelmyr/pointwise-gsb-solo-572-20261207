@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {raster,pixel,solid,source,texture,validateSource,statistics,crop,compare,replacePixel,resizeNearest,channels,gray} from '../src/pixels/service.mjs';
+test('pixels / opaque black is supported while transparent zero is missing',()=>{assert.equal(statistics(solid(2,2)).support,4);assert.equal(statistics(solid(2,2,[0,0,0,0])).support,0);});
+test('pixels / fractional and outside RGBA values reject',()=>{assert.throws(()=>raster(1,1,[.5,0,0,255]));assert.throws(()=>raster(1,1,[256,0,0,255]));});
+test('pixels / real source changes invalidate its binding',()=>{const s=source('A',solid(2,2));s.image.data[0]=1;assert.throws(()=>validateSource(s));});
+test('pixels / crop uses half open source bounds',()=>{const a=texture('Weave',8),c=crop(a,6,5,2,3);assert.deepEqual(pixel(c,1,2),pixel(a,7,7));assert.throws(()=>crop(a,7,5,2,3));});
+test('pixels / source texture is deterministic and distinct',()=>{assert.deepEqual(texture('Rings',8),texture('Rings',8));assert.notDeepEqual(texture('Rings',8),texture('Weave',8));});
+test('pixels / transparent original texture contains real unsupported pixels',()=>{const a=texture('Window',24);assert.ok(statistics(a).support<576);assert.ok(statistics(a).support>0);});
+test('pixels / first differing channel is independently located',()=>{const a=solid(3,2),b=replacePixel(a,2,1,[5,0,0,255]);assert.deepEqual(compare(a,b),{equal:false,x:2,y:1,channel:0,expected:0,actual:5});});
+test('pixels / nearest resampling picks actual original pixels',()=>{const a=texture('Weave',8),b=resizeNearest(a,2,2);assert.deepEqual(pixel(b,1,1),pixel(a,4,4));});
+test('pixels / grayscale preserves alpha and channels separate',()=>{const a=solid(2,2,[20,40,80,17]),b=gray(a);assert.equal(pixel(b,0,0)[3],17);assert.deepEqual(channels(a)[2],[80,80,80,80]);});
+test('pixels / source constructors return independent pixel storage',()=>{const a=texture('Weave',8),s=source('A',a);a.data[0]=0;assert.notEqual(s.image.data[0],0);});

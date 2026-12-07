@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {source,texture,pixel,solid} from '../src/pixels/service.mjs';
+import {patch,patchPixel,placement,rectangle,localToSource,sourceToLocal,rotatedSize,intersection,area,supportMask,neighbors} from '../src/geometry/service.mjs';
+test('geometry / non square ninety degree patch preserves inverse coordinates',()=>{const w=rectangle(2,1,5,3);assert.deepEqual(rotatedSize(5,3,1),{width:3,height:5});for(let v=0;v<5;v++)for(let u=0;u<3;u++){const p=localToSource(w,1,u,v);assert.deepEqual(sourceToLocal(w,1,p.x,p.y),{u,v});}});
+test('geometry / source window cannot invent outside pixels',()=>{const s=source('A',texture('Weave',8));assert.throws(()=>patch(s,rectangle(7,0,2,3)));});
+test('geometry / all four rotations sample the right original corner',()=>{const s=source('A',texture('Weave',8)),w=rectangle(1,2,3,4);for(let turn=0;turn<4;turn++){const p=patch(s,w,turn),a=patchPixel(s,p,0,0),pos=localToSource(w,turn,0,0);assert.deepEqual(a.rgba,pixel(s.image,pos.x,pos.y));}});
+test('geometry / touching rectangle endpoints have zero overlap',()=>{assert.equal(intersection(rectangle(0,0,2,2),rectangle(2,0,2,2)),null);});
+test('geometry / real overlap area is not bounding box area',()=>{assert.equal(area(intersection(rectangle(0,0,4,3),rectangle(2,1,4,3))),4);});
+test('geometry / target patch outside canvas rejects before writing',()=>{const s=source('A',texture('Weave',8)),p=patch(s,rectangle(0,0,4,4));assert.throws(()=>placement(s,p,6,0,8,8));});
+test('geometry / transparent source support is distinct from position',()=>{const s=source('A',solid(3,2,[0,0,0,0])),p=patch(s,rectangle(0,0,3,2));assert.deepEqual(supportMask(s,p),Array(6).fill(false));});
+test('geometry / patch cannot be sampled against a changed source',()=>{const s=source('A',texture('Weave',8)),p=patch(s,rectangle(0,0,4,4)),b=source('A',texture('Rings',8));assert.throws(()=>patchPixel(b,p,0,0));});
+test('geometry / four neighbors never wrap across a row boundary',()=>{assert.deepEqual(neighbors(3,3,2),[1,5]);});
+test('geometry / placement retains both target and original coordinates',()=>{const s=source('A',texture('Weave',8)),p=patch(s,rectangle(3,4,2,2)),r=placement(s,p,1,2,8,8);assert.deepEqual({x:r.pixels[0].x,y:r.pixels[0].y,index:r.pixels[0].targetIndex,sx:r.pixels[0].sample.x,sy:r.pixels[0].sample.y},{x:1,y:2,index:17,sx:3,sy:4});});

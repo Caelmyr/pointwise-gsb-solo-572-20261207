@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {source,texture,solid,compare} from '../src/pixels/service.mjs';
+import {empty,register,adopt} from '../src/canvas/service.mjs';
+import {pack,reopen,encodePNG,decodePNG,pngChunks,crc32,exportImage,sourceCSV,manifest,checkExport,decodePlatformPNG} from '../src/archive/service.mjs';
+const full=()=>adopt(register(empty(8,8),source('A',texture('Weave',8))),{source:'A',window:{x:0,y:0,width:8,height:8},x:0,y:0,turn:0,left:0,top:0});
+test('archive / saved half quilt reopens and accepts a real next patch',()=>{let s=register(empty(10,10),source('A',texture('Weave',8)));s=adopt(s,{source:'A',window:{x:0,y:0,width:6,height:6},x:0,y:0,left:0,top:0});const recovered=reopen(JSON.parse(JSON.stringify(pack(s))));const next=adopt(recovered,{source:'A',window:{x:2,y:2,width:6,height:6},x:4,y:4,left:2,top:2});assert.equal(next.history.length,2);});
+test('archive / actual PNG round trip preserves all RGBA pixels',()=>{const image=texture('Window',24),decoded=decodePNG(encodePNG(image));assert.ok(compare(image,decoded).equal);});
+test('archive / opaque black and transparent black survive real PNG distinctly',()=>{const a=solid(2,2,[0,0,0,0]);a.data[3]=255;assert.deepEqual(decodePNG(encodePNG(a)),a);});
+test('archive / PNG payload corruption fails the independent chunk checksum',()=>{const a=encodePNG(solid(2,2));a[45]^=1;assert.throws(()=>decodePNG(a),/checksum/);});
+test('archive / truncated PNG cannot become a partial accepted image',()=>{const a=encodePNG(solid(2,2));assert.throws(()=>decodePNG(a.slice(0,-2)));});
+test('archive / source ownership CSV contains exactly one row per actual pixel',()=>{assert.equal(sourceCSV(full()).trim().split('\n').length,65);});
+test('archive / modified project fields cannot pass its archive stamp',()=>{const a=pack(full());a.state.width=7;assert.throws(()=>reopen(a));});
+test('archive / stored deflate spans multiple blocks without pixel loss',()=>{const a=texture('Weave',128);assert.deepEqual(decodePNG(encodePNG(a)),a);});
+test('archive / PNG chunk structure carries RGBA8 image dimensions',()=>{const chunks=pngChunks(encodePNG(solid(7,5)));assert.deepEqual(chunks.map(c=>c.type),['IHDR','IDAT','IEND']);assert.equal(chunks[0].data[9],6);});
+test('archive / exported image manifest binds actual pixels and source',async()=>{const s=full();assert.ok(checkExport(s));assert.equal(manifest(s).actions,1);assert.deepEqual(await decodePlatformPNG(exportImage(s)),s.image);});

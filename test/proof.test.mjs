@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {source,texture,solid,replacePixel} from '../src/pixels/service.mjs';
+import {empty,register,adopt} from '../src/canvas/service.mjs';
+import {certify,receive,inspectPixels,compareReceived,edgeEnergy,requireComplete,firstFailure,proofCSV,safeToExport} from '../src/proof/service.mjs';
+const full=()=>adopt(register(empty(8,8),source('A',texture('Weave',8))),{source:'A',window:{x:0,y:0,width:8,height:8},x:0,y:0,turn:0,left:0,top:0});
+test('proof / uncovered transparent area remains partial not complete',()=>{assert.equal(certify(empty(8,8)).status,'partial');});
+test('proof / full original supported texture receives a pixel certificate',()=>{assert.equal(certify(full()).status,'accept');});
+test('proof / one changed actual received pixel is precisely rejected',()=>{const s=full(),image=replacePixel(s.image,6,4,[1,2,3,255]),r=receive(s,image);assert.equal(r.status,'reject');assert.equal(firstFailure(r).x,6);assert.equal(firstFailure(r).y,4);});
+test('proof / correct dimensions cannot conceal changed content',()=>{const s=full(),r=compareReceived(s.image,solid(8,8));assert.equal(r.status,'reject');assert.equal(r.checked,64);});
+test('proof / wrong image dimensions reject before pixel inspection',()=>{assert.equal(compareReceived(solid(2,2),solid(3,2)).reason,'dimensions');});
+test('proof / a source coordinate outside original support is rejected',()=>{const s=full();s.owners[0].x=88;const r=inspectPixels(s.image,s.owners,s.sources);assert.equal(r.errors[0].reason,'source-coordinate');});
+test('proof / visible pixels without source owners cannot be certified',()=>{const s=full();s.owners[0]=null;assert.equal(inspectPixels(s.image,s.owners,s.sources).errors[0].reason,'unowned-visible-pixel');});
+test('proof / constant opaque image has zero real edge energy',()=>{assert.deepEqual(edgeEnergy(solid(3,2,[50,50,50,255])),{sum:0,count:7,mean:0});});
+test('proof / complete gate refuses partial source coverage',()=>{assert.throws(()=>requireComplete(certify(empty(8,8))));assert.ok(safeToExport(empty(8,8)).allowed);});
+test('proof / rejection CSV reports the actual mismatched pixel',()=>{const s=full(),r=receive(s,replacePixel(s.image,2,3,[1,2,3,255]));assert.match(proofCSV(r),/2,3,pixel-mismatch/);});

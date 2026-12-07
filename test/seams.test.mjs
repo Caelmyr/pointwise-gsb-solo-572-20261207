@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {vertical,horizontal,pathCost,independentMinimum,rectangleSeams,cutCost,boundaryPairs,difference,validateSeams} from '../src/seams/service.mjs';
+test('seams / cumulative path defeats selecting each row independently',()=>{const c=[[0,9,9],[9,9,0],[9,0,9]],p=vertical(c);assert.equal(p.cost,9);assert.equal(pathCost(c,p.path),9);assert.equal(independentMinimum(c),9);});
+test('seams / tied minimum remains deterministic from the left',()=>{assert.deepEqual(vertical([[1,1],[1,1]]).path,[0,0]);});
+test('seams / horizontal path is calculated in the transposed direction',()=>{const c=[[1,9,1],[9,1,9]],p=horizontal(c);assert.deepEqual(p.path,[0,1,0]);assert.equal(p.cost,3);});
+test('seams / invalid disconnected seam is rejected',()=>{assert.throws(()=>pathCost([[0,0,0],[0,0,0]],[0,2]));});
+test('seams / top and left corner has one combined ownership decision',()=>{const c=Array.from({length:4},()=>[7,0,8,8]),p=rectangleSeams(c,2,2);assert.equal(p.take.length,16);assert.equal(p.take[0],false);assert.equal(p.take[15],true);});
+test('seams / RGB cost is explicitly mean squared channel difference',()=>{assert.equal(difference([0,0,0,255],[3,3,3,255]),9);assert.equal(difference([0,0,0,255],[3,0,0,255]),3);});
+test('seams / finite cost contract rejects NaN and negative inputs',()=>{assert.throws(()=>vertical([[NaN]]));assert.throws(()=>vertical([[-1]]));});
+test('seams / zero overlap takes all supported incoming positions',()=>{assert.deepEqual(rectangleSeams([[0,0],[0,0]],0,0).take,[true,true,true,true]);});
+test('seams / diagnostic closed cut counts each undirected edge once',()=>{const old=Array(9).fill([128,128,128,255]),incoming=old.map((p,i)=>i===4?[255,255,255,255]:[129,129,129,255]),take=Array(9).fill(false);take[4]=true;assert.equal(boundaryPairs(take,3,3).length,4);assert.equal(cutCost(take,old,incoming,3,3),64520);});
+test('seams / a changed path cannot pass registered plan validation',()=>{const c=[[0,5],[0,5]],p=rectangleSeams(c,1,0);p.take[0]=!p.take[0];assert.throws(()=>validateSeams(c,p,1,0));});
